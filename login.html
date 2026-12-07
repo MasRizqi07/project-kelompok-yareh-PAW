@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="day" data-role="user">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Masuk Multi-Peran — Warkop Ya'reh (User, Client, Admin, Owner)</title>
+  <meta name="description" content="Gerbang login terpadu Warkop Ya'reh Surabaya untuk Pelanggan (User), Mitra Tenant (Client), Kasir & Staff 24 Jam (Admin), dan Pemilik Usaha (Owner).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239e2323'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/ui-feedback.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+
+  <!-- Website Rendering Preloader -->
+  <div id="app-preloader" class="app-preloader" role="status" aria-label="Memuat portal login Warkop Ya'reh">
+    <div class="preloader-card">
+      <div class="preloader-spinner-wrap" aria-hidden="true">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring-inner"></div>
+        <div class="preloader-cup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="preloader-steam" d="M8 3v2M12 2v3M16 3v2"></path>
+            <path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Z"></path>
+            <path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="preloader-brand">
+        <span class="preloader-title">Portal Warkop Ya'reh</span>
+        <span id="preloader-status" class="preloader-status">Menyiapkan gerbang autentikasi multi-peran...</span>
+      </div>
+      <div class="preloader-bar" aria-hidden="true">
+        <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+      </div>
+      <div class="preloader-meta">
+        <span>USER • CLIENT • ADMIN • OWNER</span>
+        <span id="preloader-percent">12%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="index.html" aria-label="Kembali ke beranda Warkop Ya'reh">
+        <img src="img/Warkop Ya’Reh Duck Coffee Logo-Photoroom.png" alt="Logo Warkop Ya'reh" fetchpriority="high" decoding="async">
+        <span class="logo-badge">PORTAL</span>
+      </a>
+
+      <div class="nav-tools">
+        <button class="nav-pill" type="button" data-theme-toggle aria-pressed="false">
+          <span aria-hidden="true">☀/🌙</span>
+          <span class="pill-text-hide-sm" data-theme-label>Siang Hangat</span>
+        </button>
+        <a href="index.html" class="btn btn-secondary btn-sm">← Kembali ke Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="container">
+
+      <!-- Multi-Role Login & Registration Shell -->
+      <section id="auth-shell" class="auth-shell" aria-label="Gerbang Masuk Multi-Peran">
+        <!-- Left Role Context Panel -->
+        <aside class="auth-showcase">
+          <div class="auth-showcase-ring" aria-hidden="true"></div>
+          <div style="display:grid;gap:16px;position:relative;z-index:1;">
+            <span id="showcase-badge" class="role-badge-pill">PORTAL PELANGGAN • WARGA YA'REH</span>
+            <h1 id="showcase-headline" style="font-family:var(--font-display);font-size:clamp(26px,3vw,36px);line-height:1.15;">
+              Nikmati Kopi Rakyat 24 Jam &amp; Pantau Poin Kamu
+            </h1>
+            <p id="showcase-desc" style="font-size:14px;color:rgba(247,239,229,0.84);">
+              Masuk sebagai pengunjung untuk memantau poin jajan, menyimpan menu favorit, dan melihat status aspirasi yang kamu kirim.
+            </p>
+            <ul id="showcase-perks" class="role-perks-list"></ul>
+          </div>
+
+          <div style="position:relative;z-index:1;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);font-size:12px;color:rgba(247,239,229,0.75);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span>Wonokromo: Jetis Kulon I No.38</span>
+            <span>Prapen: Raya Prapen No.39</span>
+          </div>
+        </aside>
+
+        <!-- Right Interactive Login Card -->
+        <div class="auth-card">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:6px;">PILIH HAK AKSES PORTAL</span>
+            <h2 id="auth-role-title" style="font-family:var(--font-display);font-size:26px;">Portal User / Pelanggan</h2>
+          </div>
+
+          <!-- 4-Role Switcher Tabs -->
+          <div class="role-tabs-grid" role="tablist" aria-label="Pilih peran login">
+            <button class="role-tab is-active" type="button" role="tab" data-role-tab="user" aria-selected="true">
+              <span aria-hidden="true">☕</span>
+              User
+              <small>Pelanggan</small>
+            </button>
+            <button class="role-tab" type="button" role="tab" data-role-tab="client" aria-selected="false">
+              <span aria-hidden="true">🤝</span>
+              Client
+              <small>Mitra Tenant</small>
+            </button>
+            <button class="role-tab" type="button" role="tab" data-role-tab="admin" aria-selected="false">
+              <span aria-hidden="true">🧾</span>
+              Admin
+              <small>Kasir / Staff</small>
+            </button>
+            <button class="role-tab" type="button" role="tab" data-role-tab="owner" aria-selected="false">
+              <span aria-hidden="true">👑</span>
+              Owner
+              <small>Pemilik</small>
+            </button>
+          </div>
+
+          <!-- Auth Mode Tabs -->
+          <div class="auth-mode-tabs" role="tablist" aria-label="Metode autentikasi">
+            <button class="auth-tab is-active" type="button" role="tab" data-auth-tab="signin" aria-selected="true">Masuk</button>
+            <button class="auth-tab" type="button" role="tab" data-auth-tab="register" aria-selected="false">Daftar Baru</button>
+            <button class="auth-tab" type="button" role="tab" data-auth-tab="otp" aria-selected="false">OTP WhatsApp</button>
+          </div>
+
+          <form id="auth-form" style="display:grid;gap:14px;" novalidate>
+            <div id="field-fullname" class="field" hidden>
+              <label class="field-label" for="auth-fullname">Nama Lengkap</label>
+              <input id="auth-fullname" class="input" type="text" autocomplete="name" placeholder="Contoh: Alfredo / Rizqi">
+              <span id="err-fullname" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label id="auth-identifier-label" class="field-label" for="auth-identifier">Nomor WhatsApp atau Email</label>
+              <input id="auth-identifier" class="input" type="text" autocomplete="username" placeholder="contoh: 081234567890">
+              <span id="err-identifier" class="field-error" role="alert"></span>
+            </div>
+
+            <div id="field-admin-shift" class="field" hidden>
+              <label class="field-label" for="admin-shift-select">Shift Operasional 24 Jam</label>
+              <select id="admin-shift-select" class="select">
+                <option value="Pagi (07:00 – 15:00 WIB)">Shift Pagi (07:00 – 15:00 WIB)</option>
+                <option value="Sore (15:00 – 23:00 WIB)" selected>Shift Sore (15:00 – 23:00 WIB)</option>
+                <option value="Malam (23:00 – 07:00 WIB)">Shift Malam (23:00 – 07:00 WIB)</option>
+              </select>
+            </div>
+
+            <div id="field-client-tenant" class="field" hidden>
+              <label class="field-label" for="client-tenant-select">Mitra Tenant Kolaborasi</label>
+              <select id="client-tenant-select" class="select">
+                <option value="Bebek Goreng Kak Toan (Wonokromo & Prapen)">Bebek Goreng Kak Toan (1 &amp; 2)</option>
+                <option value="D'Seafood Surabaya (Prapen)">D'Seafood Surabaya (Prapen)</option>
+                <option value="@N 99 Store & Komunitas">@N 99 Store &amp; Event Komunitas</option>
+              </select>
+            </div>
+
+            <div id="field-password" class="field">
+              <label class="field-label" for="auth-password">Password / PIN Akses</label>
+              <div class="password-wrap">
+                <input id="auth-password" class="input" type="password" autocomplete="current-password" placeholder="Masukkan password atau PIN">
+                <button id="toggle-password-btn" class="password-toggle" type="button" aria-label="Tampilkan atau sembunyikan password">👁</button>
+              </div>
+              <span id="err-password" class="field-error" role="alert"></span>
+            </div>
+
+            <div id="field-otp-block" class="field" hidden>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="field-label">Kode OTP 6 Digit (WhatsApp)</span>
+                <button id="otp-autofill-btn" class="btn btn-sm btn-secondary" type="button">Isi OTP Demo</button>
+              </div>
+              <div class="otp-grid" aria-label="Input 6 digit OTP">
+                <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit OTP 1">
+                <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit OTP 2">
+                <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit OTP 3">
+                <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit OTP 4">
+                <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit OTP 5">
+                <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit OTP 6">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                <span id="otp-timer-text" style="color:var(--text-muted);font-family:var(--font-mono);">Klik kirim untuk kode demo</span>
+                <button id="otp-resend-btn" class="btn btn-sm btn-secondary" type="button">Kirim Kode OTP</button>
+              </div>
+              <span id="err-otp" class="field-error" role="alert"></span>
+            </div>
+
+            <button id="auth-submit-btn" class="btn btn-primary btn-block" type="submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span id="auth-submit-label" class="btn-label">Masuk ke Portal Sekarang</span>
+            </button>
+          </form>
+
+          <!-- 1-Click Demo Quick-Login Strip -->
+          <div class="demo-strip">
+            <strong style="font-size:12px;font-family:var(--font-mono);">UJI COBA CEPAT (DEMO AKUN 4 PERAN):</strong>
+            <div class="pill-group">
+              <button class="filter-chip" type="button" data-demo-role="user">Demo User</button>
+              <button class="filter-chip" type="button" data-demo-role="client">Demo Client</button>
+              <button class="filter-chip" type="button" data-demo-role="admin">Demo Admin</button>
+              <button class="filter-chip" type="button" data-demo-role="owner">Demo Owner</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Authenticated Interactive Workspace -->
+      <section id="workspace-shell" class="workspace-shell" hidden aria-label="Workspace Pengguna Terautentikasi">
+        <div class="workspace-banner">
+          <div style="display:grid;gap:6px;">
+            <span id="ws-role-badge" class="role-badge-pill">PORTAL</span>
+            <h1 id="ws-welcome-title" style="font-family:var(--font-display);font-size:clamp(24px,3vw,34px);">Halo, Pengguna</h1>
+            <p id="ws-welcome-meta" style="font-size:13px;color:rgba(247,239,229,0.78);"></p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="index.html" class="btn btn-gold btn-sm">Lihat Halaman Utama</a>
+            <button id="ws-logout-btn" class="btn btn-ghost btn-sm" type="button">Keluar / Ganti Peran</button>
+          </div>
+        </div>
+
+        <div id="ws-cards-grid" class="workspace-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

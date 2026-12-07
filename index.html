@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warkop Ya'reh Surabaya — Kopi 24 Jam, Ruang Nugas &amp; Layanan Komunitas</title>
+  <meta name="description" content="Warkop Ya'reh buka 24 jam di Wonokromo dan Prapen Surabaya. Harga merakyat Rp 1–25.000, WiFi, 2 lantai, kolaborasi Bebek Kak Toan & D'Seafood, serta layanan aspirasi warga.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239e2323'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/ui-feedback.js" defer></script>
+  <script src="js/landing.js" defer></script>
+</head>
+<body>
+
+  <!-- Website Rendering Preloader & Spinner Notification -->
+  <div id="app-preloader" class="app-preloader" role="status" aria-label="Memuat halaman Warkop Ya'reh">
+    <div class="preloader-card">
+      <div class="preloader-spinner-wrap" aria-hidden="true">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring-inner"></div>
+        <div class="preloader-cup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="preloader-steam" d="M8 3v2M12 2v3M16 3v2"></path>
+            <path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Z"></path>
+            <path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="preloader-brand">
+        <span class="preloader-title">Warkop Ya'reh 24H</span>
+        <span id="preloader-status" class="preloader-status">Menyeduh ruang kopi 24 jam...</span>
+      </div>
+      <div class="preloader-bar" aria-hidden="true">
+        <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+      </div>
+      <div class="preloader-meta">
+        <span>WONOKROMO • PRAPEN</span>
+        <span id="preloader-percent">12%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glass Sticky Header -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="#beranda" aria-label="Warkop Ya'reh - Beranda">
+        <img src="img/Warkop Ya’Reh Duck Coffee Logo-Photoroom.png" alt="Logo Warkop Ya'reh" fetchpriority="high" decoding="async">
+        <span class="logo-badge">24H</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#tentang" class="is-active" aria-current="page" data-i18n="nav_about">Mengenal Kami</a></li>
+          <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+          <li><a href="#outlet" data-i18n="nav_outlet">Outlet</a></li>
+          <li><a href="#jelajahi" data-i18n="nav_explore">Jelajahi</a></li>
+          <li><a href="#loyalty" data-i18n="nav_loyalty">Loyalty</a></li>
+          <li><a href="#aspirasi" data-i18n="nav_aspirasi">Aspirasi</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <!-- Branch Switcher -->
+        <div class="tool-dropdown">
+          <button class="nav-pill dropdown-trigger" type="button" aria-expanded="false" aria-controls="location-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+            <span id="location-label" class="pill-text-hide-sm">Cabang Wonokromo</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-menu" id="location-menu" hidden>
+            <p class="dropdown-title">Pilih Cabang Surabaya (24 Jam)</p>
+            <div class="outlet-options" role="group" aria-label="Pilih cabang Warkop Ya'reh">
+              <div class="outlet-card selected">
+                <button class="outlet-select selected" type="button" data-outlet="wonokromo" aria-pressed="true">
+                  <span class="outlet-name">Cabang Wonokromo</span>
+                  <span class="outlet-area">Jl. Raya Jetis Kulon I No.38</span>
+                </button>
+                <a class="outlet-map" href="https://www.google.com/maps/place/WARKOP+YA'REH/@-7.3074441,112.7313715,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7fb00278009f5:0x37e10408b0b4127a!8m2!3d-7.3074441!4d112.7313715!16s%2Fg%2F11mm08k244" target="_blank" rel="noopener noreferrer">Rute</a>
+              </div>
+              <div class="outlet-card">
+                <button class="outlet-select" type="button" data-outlet="prapen" aria-pressed="false">
+                  <span class="outlet-name">Cabang Prapen</span>
+                  <span class="outlet-area">Jl. Raya Prapen No.39</span>
+                </button>
+                <a class="outlet-map" href="https://www.google.com/maps/place/WARKOP+YA'REH+2+PRAPEN/@-7.3150494,112.7515097,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7fb00085cd47d:0x97eec2bf1e6b2cd6!8m2!3d-7.3150494!4d112.7540846!16s%2Fg%2F11n586p0vr" target="_blank" rel="noopener noreferrer">Rute</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ambience Theme Toggle -->
+        <button class="nav-pill nav-theme-desktop" type="button" data-theme-toggle aria-pressed="false" title="Ganti suasana Siang / Malam 24H">
+          <span aria-hidden="true">☀/🌙</span>
+          <span class="pill-text-hide-sm" data-theme-label>Siang Hangat</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="tool-dropdown">
+          <button class="nav-pill dropdown-trigger" type="button" aria-expanded="false" aria-controls="language-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+            <span id="language-label" class="pill-text-hide-sm">Bahasa ID</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-menu" id="language-menu" hidden>
+            <p class="dropdown-title">Pilih Bahasa</p>
+            <div class="dropdown-options">
+              <button class="dropdown-option selected" type="button" data-language="id">Bahasa Indonesia</button>
+              <button class="dropdown-option" type="button" data-language="en">English</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Button -->
+        <button class="nav-pill cart-trigger" type="button" data-open-cart aria-label="Buka keranjang pesanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge">0</span>
+        </button>
+
+        <!-- Multi-Role Login Button -->
+        <a href="login.html" class="btn btn-primary btn-sm nav-portal-btn">
+          <span id="nav-portal-label" data-i18n="btn_login">Masuk Portal</span>
+        </a>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Buka menu navigasi mobile">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="mobile-drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-family:var(--font-display);font-size:20px;">Warkop Ya'reh</strong>
+        <button id="mobile-drawer-close" class="modal-close" type="button" aria-label="Tutup menu">×</button>
+      </div>
+      <div class="mobile-drawer-links">
+        <a href="#tentang">Mengenal Kami &amp; Tenant</a>
+        <a href="#menu">Katalog Menu Rp 1–25.000</a>
+        <a href="#outlet">Outlet Wonokromo &amp; Prapen</a>
+        <a href="#jelajahi">Agenda Komunitas</a>
+        <a href="#loyalty">Loyalty &amp; Poin Warga</a>
+        <a href="#aspirasi">Layanan Aspirasi Pengunjung</a>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <span class="field-label">Pilih Cabang Aktif</span>
+        <div class="pill-group">
+          <button class="filter-chip selected" type="button" data-outlet="wonokromo">Wonokromo</button>
+          <button class="filter-chip" type="button" data-outlet="prapen">Prapen</button>
+        </div>
+        <span class="field-label">Bahasa</span>
+        <div class="pill-group">
+          <button class="filter-chip selected" type="button" data-language="id">Indonesia</button>
+          <button class="filter-chip" type="button" data-language="en">English</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px;margin-top:auto;">
+        <button class="btn btn-secondary btn-block" type="button" data-theme-toggle>
+          <span>Ganti Tema: <strong data-theme-label>Siang Hangat</strong></span>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-block">Masuk Portal (User / Client / Admin / Owner)</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="beranda" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_status">Buka 24 Jam • Wonokromo &amp; Prapen, Surabaya</span>
+          </div>
+
+          <h1 class="hero-headline">
+            <span data-i18n="hero_prefix">Tempat Warga Surabaya</span><br>
+            <span class="hero-rotating-wrap">
+              <span id="hero-rotating-word">Ngopi</span><span class="hero-cursor" aria-hidden="true"></span>
+            </span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            Warkop rakyat 24 jam dengan harga merakyat Rp 1–25.000. Nikmati kopi seduh, WiFi kencang, area dua lantai, dan kuliner kolaborasi Bebek Kak Toan serta D'Seafood dalam satu tempat.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">
+              <span data-i18n="hero_cta_menu">Lihat Menu &amp; Pesan</span>
+            </a>
+            <a href="#outlet" class="btn btn-secondary">
+              <span data-i18n="hero_cta_outlet">Cek 2 Cabang Terdekat</span>
+            </a>
+            <a href="login.html" class="btn btn-gold">
+              <span>Portal Multi-Peran</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric-card">
+              <div class="hero-metric-value">Rp 1–25rb</div>
+              <div class="hero-metric-label">Harga ramah mahasiswa &amp; pekerja</div>
+            </div>
+            <div class="hero-metric-card">
+              <div class="hero-metric-value">24 Jam</div>
+              <div class="hero-metric-label">Wonokromo &amp; Prapen nonstop</div>
+            </div>
+            <div class="hero-metric-card">
+              <div class="hero-metric-value">1,5–4 Jam</div>
+              <div class="hero-metric-label">Nyaman buat nugas &amp; kumpul</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-floating-chip">
+            <span class="live-dot" aria-hidden="true"></span>
+            <div>
+              <strong style="font-size:12px;display:block;">Coffee &amp; Hangout 24H</strong>
+              <small style="font-size:11px;color:#facc15;">x Bebek Kak Toan &amp; D'Seafood</small>
+            </div>
+          </div>
+
+          <div class="hero-photo-frame">
+            <img src="img/warkop ya'reh.jpeg" alt="Tampak depan papan neon Warkop Ya'reh pada malam hari" fetchpriority="high" decoding="async">
+            <div class="hero-photo-overlay">
+              <div class="hero-photo-tags">
+                <span class="tag-badge">Parkir Gratis</span>
+                <span class="tag-badge">Lantai 1 &amp; 2</span>
+                <span class="tag-badge">WiFi + Colokan</span>
+              </div>
+              <p style="font-size:13px;color:rgba(247,239,229,0.88);">
+                Fasad malam Cabang Surabaya: ruang singgah untuk pekerja pulang shift, mahasiswa nugas, hingga bukber keluarga.
+              </p>
+            </div>
+          </div>
+
+          <img
+            class="hero-floating-beans floating-beans"
+            src="img/Realistic Roasted Coffee Bean Cluster.png"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Omnichannel Mode Selector -->
+    <section class="mode-strip" aria-label="Pilih cara menikmati Warkop Ya'reh">
+      <div class="container mode-strip-inner">
+        <div class="mode-pills-grid">
+          <button class="mode-pill is-active" type="button" data-order-mode="dinein" aria-pressed="true">
+            <span class="mode-pill-icon" aria-hidden="true">🪑</span>
+            <div>
+              <strong>Dine-In Meja</strong>
+              <small>Lantai 1 Sofa / Lantai 2</small>
+            </div>
+          </button>
+          <button class="mode-pill" type="button" data-order-mode="takeaway" aria-pressed="false">
+            <span class="mode-pill-icon" aria-hidden="true">🧊</span>
+            <div>
+              <strong>Takeaway &amp; Es Batu</strong>
+              <small>Mampir cepat bawa pulang</small>
+            </div>
+          </button>
+          <button class="mode-pill" type="button" data-order-mode="tenant" aria-pressed="false">
+            <span class="mode-pill-icon" aria-hidden="true">🦆</span>
+            <div>
+              <strong>Bareng Tenant Kuliner</strong>
+              <small>Bebek Kak Toan &amp; D'Seafood</small>
+            </div>
+          </button>
+          <button class="mode-pill" type="button" data-order-mode="cowork" aria-pressed="false">
+            <span class="mode-pill-icon" aria-hidden="true">💻</span>
+            <div>
+              <strong>Zona Nugas 24H</strong>
+              <small>Cek jam ramai &amp; colokan</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="mode-banner">
+          <div>
+            <strong id="mode-banner-title">Makan &amp; Ngopi di Tempat</strong> —
+            <span id="mode-banner-desc" style="color:var(--text-secondary);">Pesan langsung dari meja Lantai 1 atau Lantai 2 tanpa antre ke kasir.</span>
+          </div>
+          <a id="mode-banner-cta" href="#menu" class="btn btn-sm btn-primary">Pilih Menu untuk Meja</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Mengenal Kami & Ekosistem Tenant -->
+    <section id="tentang" class="section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sec_ecosystem_eyebrow">EKOSISTEM MITRA &amp; LAYANAN PUBLIK</span>
+          <h2 class="section-title" data-i18n="sec_ecosystem_title">Bukan Sekadar Warkop — Ruang Singgah 24 Jam Warga Surabaya</h2>
+          <p class="section-subtitle">
+            Dirancang sebagai pusat informasi transparan bagi pelanggan Surabaya dan wadah kolaborasi UMKM lokal di sekitar Wonokromo dan Prapen.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <div class="story-card">
+            <h3 style="font-family:var(--font-display);font-size:24px;margin-bottom:10px;">Filosofi Hangout Terjangkau</h3>
+            <p style="font-size:14.5px;color:var(--text-secondary);">
+              Dari pekerja pulang shift malam, mahasiswa yang mengejar deadline tugas, hingga keluarga yang mencari tempat makan malam santai — Warkop Ya'reh menghadirkan minuman mulai Rp 5.000, area dua lantai dengan sofa empuk, serta fasilitas dasar gratis tanpa syarat ribet.
+            </p>
+
+            <div class="facility-badges">
+              <div class="facility-item">
+                <span>🅿️</span>
+                <div>
+                  <strong>Parkir &amp; Toilet</strong>
+                  <span>Tersedia di lokasi, parkir gratis</span>
+                </div>
+              </div>
+              <div class="facility-item">
+                <span>📶</span>
+                <div>
+                  <strong>WiFi &amp; Colokan</strong>
+                  <span>Mendukung durasi nugas 1,5–4 jam</span>
+                </div>
+              </div>
+              <div class="facility-item">
+                <span>❄️</span>
+                <div>
+                  <strong>2 Lantai Santai</strong>
+                  <span>Area sofa lantai 1 &amp; ruang atas</span>
+                </div>
+              </div>
+              <div class="facility-item">
+                <span>💰</span>
+                <div>
+                  <strong>Transparan &amp; Anti-Lupa Kembalian</strong>
+                  <span>Kalkulator kembalian otomatis di order</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tenant-stack">
+            <article class="tenant-card">
+              <div class="tenant-emblem">BK</div>
+              <div>
+                <h3 style="font-size:16px;">Bebek Goreng Kak Toan (1 &amp; 2)</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                  Hadir berdampingan di Jl. Raya Jetis Kulon (Wonokromo) dan Jl. Raya Prapen No.39. Pengunjung bisa memadukan bebek goreng sambal khas dengan es teh atau kopi Ya'reh.
+                </p>
+              </div>
+            </article>
+            <article class="tenant-card">
+              <div class="tenant-emblem">DS</div>
+              <div>
+                <h3 style="font-size:16px;">D'Seafood Surabaya (Prapen)</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                  Kolaborasi makan malam bersama di area Prapen untuk rombongan teman atau keluarga tanpa harus pindah lokasi saat ingin lanjut ngopi.
+                </p>
+              </div>
+            </article>
+            <article class="tenant-card">
+              <div class="tenant-emblem">99</div>
+              <div>
+                <h3 style="font-size:16px;">@N 99 Store &amp; Komunitas Lokal</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                  Menghubungkan titik nongkrong Jetis Kulon dengan aktivitas warga, tempat singgah driver, serta informasi acara sekitar Surabaya Selatan.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Katalog Menu Digital & Customizer -->
+    <section id="menu" class="section menu-section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sec_menu_eyebrow">KATALOG TRANSPARAN RP 1–25.000</span>
+          <h2 class="section-title" data-i18n="sec_menu_title">Menu Andalan &amp; Kolaborasi Tenant</h2>
+          <p class="section-subtitle">
+            Menampilkan menu dari cabang aktif (<strong id="menu-active-branch">Cabang Wonokromo</strong>). Klik <em>Pesan / Kustom</em> untuk atur es, tingkat manis, atau takaran kuah mie nyemek.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="menu-search" class="input" type="search" placeholder="Cari kopi susu, extra joss, penyetan, mie nyemek, atau bebek...">
+            </div>
+            <button class="btn btn-gold btn-sm" type="button" data-open-cart>
+              <span>Buka Keranjang (<span class="cart-badge">0</span>)</span>
+            </button>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Kategori Menu">
+            <button class="filter-chip is-active" type="button" data-menu-category="all" aria-pressed="true">Semua Menu</button>
+            <button class="filter-chip" type="button" data-menu-category="kopi" aria-pressed="false">Kopi</button>
+            <button class="filter-chip" type="button" data-menu-category="segar" aria-pressed="false">Teh, Juice &amp; Segar</button>
+            <button class="filter-chip" type="button" data-menu-category="makanan" aria-pressed="false">Mie &amp; Penyetan</button>
+            <button class="filter-chip" type="button" data-menu-category="camilan" aria-pressed="false">Roti &amp; Kue</button>
+            <button class="filter-chip" type="button" data-menu-category="tenant" aria-pressed="false">Paket Tenant</button>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Filter Preferensi">
+            <button class="filter-chip" type="button" data-menu-tag="favorit" aria-pressed="false">★ Menu Favorit</button>
+            <button class="filter-chip" type="button" data-menu-tag="hemat" aria-pressed="false">💸 Di Bawah Rp 10rb</button>
+            <button class="filter-chip" type="button" data-menu-tag="nugas" aria-pressed="false">💻 Teman Nugas</button>
+            <button class="filter-chip" type="button" data-menu-tag="tenant" aria-pressed="false">🤝 Kolaborasi Bebek &amp; Seafood</button>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="menu-grid"></div>
+        <p id="menu-empty" hidden style="text-align:center;padding:32px;color:var(--text-muted);">
+          Menu tidak ditemukan untuk kata kunci tersebut. Coba hapus filter atau kata pencarian.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Outlet Surabaya & Jam Ramai -->
+    <section id="outlet" class="section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sec_outlet_eyebrow">2 CABANG STRATEGIS SURABAYA</span>
+          <h2 class="section-title" data-i18n="sec_outlet_title">Pilih Lokasi Wonokromo atau Prapen</h2>
+          <p class="section-subtitle">
+            Informasi alamat, jam buka 24 jam, estimasi jam ramai, serta fasilitas ruangan yang jujur sebelum kamu berangkat.
+          </p>
+        </div>
+
+        <div class="outlets-grid">
+          <!-- Cabang 1 Wonokromo -->
+          <article class="branch-card is-selected" data-branch-card="wonokromo">
+            <div class="branch-head">
+              <div>
+                <span class="tag-badge" style="margin-bottom:8px;">CABANG 01 • BUKA 24 JAM</span>
+                <h3 style="font-family:var(--font-display);font-size:24px;">Warkop Ya'reh Wonokromo</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                  Jl. Raya Jetis Kulon I No.38, Wonokromo, Kec. Wonokromo, Surabaya 60243
+                </p>
+              </div>
+              <div class="rating-pill">★ 3.9 (19 Ulasan)</div>
+            </div>
+
+            <div class="crowd-chart">
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <strong>Pola Jam Ramai (Estimasi)</strong>
+                <span style="color:var(--text-muted);">Ramai: ~09.00 &amp; 17.00+</span>
+              </div>
+              <div id="crowd-bars-wonokromo" class="crowd-bars"></div>
+            </div>
+
+            <div class="zone-pills">
+              <span class="zone-badge">Lantai 1 Sofa &amp; Kipas</span>
+              <span class="zone-badge">Lantai 2 Area Atas</span>
+              <span class="zone-badge">Parkir Gratis</span>
+              <span class="zone-badge">x Bebek Kak Toan</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-primary btn-sm" type="button" data-select-branch-card="wonokromo">Jadikan Cabang Utama</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-open-booking="wonokromo">Reservasi Meja / Nugas</button>
+              <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/place/WARKOP+YA'REH/@-7.3074441,112.7313715,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7fb00278009f5:0x37e10408b0b4127a!8m2!3d-7.3074441!4d112.7313715!16s%2Fg%2F11mm08k244" target="_blank" rel="noopener noreferrer">Buka Maps</a>
+            </div>
+          </article>
+
+          <!-- Cabang 2 Prapen -->
+          <article class="branch-card" data-branch-card="prapen">
+            <div class="branch-head">
+              <div>
+                <span class="tag-badge" style="margin-bottom:8px;">CABANG 02 • BUKA 24 JAM</span>
+                <h3 style="font-family:var(--font-display);font-size:24px;">Warkop Ya'reh 2 Prapen</h3>
+                <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                  Jl. Raya Prapen No.39, Prapen, Kec. Tenggilis Mejoyo, Surabaya 60239 • WA: 0821-3735-4606
+                </p>
+              </div>
+              <div class="rating-pill">★ 4.1 (8 Ulasan)</div>
+            </div>
+
+            <div class="crowd-chart">
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <strong>Pola Jam Ramai (Estimasi)</strong>
+                <span style="color:var(--text-muted);">Favorit pulang kerja &amp; malam</span>
+              </div>
+              <div id="crowd-bars-prapen" class="crowd-bars"></div>
+            </div>
+
+            <div class="zone-pills">
+              <span class="zone-badge">Area Indoor WiFi</span>
+              <span class="zone-badge">Spot Colokan Nugas</span>
+              <span class="zone-badge">x Bebek Kak Toan 2</span>
+              <span class="zone-badge">x D'Seafood Surabaya</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-primary btn-sm" type="button" data-select-branch-card="prapen">Jadikan Cabang Utama</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-open-booking="prapen">Reservasi Meja / Nugas</button>
+              <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/place/WARKOP+YA'REH+2+PRAPEN/@-7.3150494,112.7515097,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7fb00085cd47d:0x97eec2bf1e6b2cd6!8m2!3d-7.3150494!4d112.7540846!16s%2Fg%2F11n586p0vr" target="_blank" rel="noopener noreferrer">Buka Maps</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Komunitas & Loyalty 3D -->
+    <section id="jelajahi" class="section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sec_community_eyebrow">KOMUNITAS &amp; POIN WARGA</span>
+          <h2 class="section-title" data-i18n="sec_community_title">Agenda Kumpul &amp; Kartu Loyalty Ya'reh</h2>
+          <p class="section-subtitle">
+            Ikuti agenda warga sekitar Surabaya dan simulasikan keuntungan poin member tanpa perlu aplikasi tambahan yang berat.
+          </p>
+        </div>
+
+        <div class="community-loyalty-grid">
+          <!-- Community Events -->
+          <div class="events-list">
+            <article class="event-card">
+              <div>
+                <span class="tag-badge" style="margin-bottom:6px;">KOMUNITAS • WONOKROMO</span>
+                <h3 style="font-size:17px;">Nobar Bola &amp; Kumpul Bonek Santai</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Sabtu, 19:30 WIB • Gratis (Cukup pesan menu favorit)</p>
+                <small id="event-slots-nobar-surabaya" data-slots="14" style="font-family:var(--font-mono);color:var(--brand-amber);">Sisa 14 kursi</small>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-rsvp-event="nobar-surabaya">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Ikut Agenda</span>
+              </button>
+            </article>
+
+            <article class="event-card">
+              <div>
+                <span class="tag-badge" style="margin-bottom:6px;">MAHASISWA • PRAPEN</span>
+                <h3 style="font-size:17px;">Sesi Nugas Bareng &amp; Kopi 24 Jam</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Setiap Rabu &amp; Jumat, 20:00 WIB • Area WiFi &amp; Colokan</p>
+                <small id="event-slots-nugas-malam" data-slots="9" style="font-family:var(--font-mono);color:var(--brand-amber);">Sisa 9 kursi</small>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-rsvp-event="nugas-malam">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Ikut Agenda</span>
+              </button>
+            </article>
+
+            <article class="event-card">
+              <div>
+                <span class="tag-badge" style="margin-bottom:6px;">KELUARGA • KOLABORASI</span>
+                <h3 style="font-size:17px;">Reservasi Meja Kumpul x Bebek Kak Toan</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Setiap Hari (H-1) • Wonokromo &amp; Prapen • Mulai Rp 23.000/org</p>
+                <small id="event-slots-bukber-keluarga" data-slots="6" style="font-family:var(--font-mono);color:var(--brand-amber);">Sisa 6 kursi</small>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-rsvp-event="bukber-keluarga">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Booking Slot</span>
+              </button>
+            </article>
+          </div>
+
+          <!-- Interactive 3D Loyalty Card -->
+          <div id="loyalty" class="loyalty-showcase">
+            <div id="loyalty-3d-card" class="loyalty-3d-card" data-tier="silver">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;">KARTU WARGA YA'REH 24H</span>
+                <span id="loyalty-tier-badge" class="tag-badge">TIER 02</span>
+              </div>
+              <h3 id="loyalty-tier-name" style="font-family:var(--font-display);font-size:26px;">Sobat Ngopi (Silver)</h3>
+              <p id="loyalty-tier-perks" style="font-size:12.5px;opacity:0.88;margin-top:6px;">
+                Gratis upgrade ukuran es / ekstra es batu • Prioritas reservasi colokan
+              </p>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;">
+                <div>
+                  <small style="opacity:0.75;font-size:11px;">Estimasi Poin Didapat</small>
+                  <div id="loyalty-points-val" style="font-family:var(--font-mono);font-size:22px;font-weight:700;">36 Poin</div>
+                </div>
+                <a href="login.html?role=user" class="btn btn-ghost btn-sm">Cek Akun Saya</a>
+              </div>
+            </div>
+
+            <div class="pill-group" role="group" aria-label="Pilih simulasi tier">
+              <button class="filter-chip" type="button" data-tier-btn="bronze" aria-pressed="false">Warga Baru</button>
+              <button class="filter-chip is-active" type="button" data-tier-btn="silver" aria-pressed="true">Sobat Ngopi</button>
+              <button class="filter-chip" type="button" data-tier-btn="gold" aria-pressed="false">Juragan</button>
+              <button class="filter-chip" type="button" data-tier-btn="platinum" aria-pressed="false">Sultan 24H</button>
+            </div>
+
+            <label class="field">
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span class="field-label">Simulasi Total Jajan Bulanan (Rp 5.000 = 1 Poin)</span>
+                <strong id="loyalty-spend-val" style="font-family:var(--font-mono);">Rp 180.000</strong>
+              </div>
+              <input id="loyalty-spend-slider" type="range" min="25000" max="800000" step="25000" value="180000">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Layanan Masyarakat: Aspirasi & Pengaduan Langsung ke Owner -->
+    <section id="aspirasi" class="section aspirasi-section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sec_aspirasi_eyebrow">LAYANAN MASYARAKAT &amp; KUALITAS</span>
+          <h2 class="section-title" data-i18n="sec_aspirasi_title">Suara Pengunjung Langsung ke Pemilik</h2>
+          <p class="section-subtitle">
+            Bantu Warkop Ya'reh menjadi ruang publik yang makin bersih dan nyaman. Setiap saran soal kebersihan lantai 2, volume musik, colokan, atau kembalian kasir langsung masuk ke <strong>Portal Owner</strong>.
+          </p>
+        </div>
+
+        <div class="aspirasi-grid">
+          <form id="aspirasi-form" class="aspirasi-form-card" novalidate>
+            <h3 style="font-size:19px;">Kirim Aspirasi / Laporan Kenyamanan</h3>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <label class="field">
+                <span class="field-label">Cabang</span>
+                <select id="aspirasi-branch" class="select">
+                  <option value="Cabang Wonokromo">Cabang Wonokromo</option>
+                  <option value="Cabang Prapen">Cabang Prapen</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Kategori Fokus</span>
+                <select id="aspirasi-category" class="select">
+                  <option value="Kebersihan & Fasilitas Lantai 2">Kebersihan &amp; Lantai 2</option>
+                  <option value="Volume Musik & Suasana">Volume Musik &amp; Suasana</option>
+                  <option value="Ketersediaan Colokan & WiFi">Colokan &amp; WiFi</option>
+                  <option value="Konsistensi Rasa Menu">Konsistensi Rasa (Mie Nyemek/Kopi)</option>
+                  <option value="Layanan Kasir & Kembalian">Layanan Kasir &amp; Kembalian</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Penilaian Kenyamanan Saat Ini</span>
+              <div class="pill-group">
+                <button class="filter-chip is-active" type="button" data-rating-star="1" aria-pressed="true">★ 1</button>
+                <button class="filter-chip is-active" type="button" data-rating-star="2" aria-pressed="true">★ 2</button>
+                <button class="filter-chip is-active" type="button" data-rating-star="3" aria-pressed="true">★ 3</button>
+                <button class="filter-chip is-active" type="button" data-rating-star="4" aria-pressed="true">★ 4</button>
+                <button class="filter-chip is-active" type="button" data-rating-star="5" aria-pressed="true">★ 5</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Pesan / Masukan Konstruktif</span>
+              <textarea id="aspirasi-message" class="textarea" placeholder="Contoh: Kursi lantai 2 butuh tambahan sandaran atau suara musik mohon sedikit diturunkan saat jam nugas..."></textarea>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Nama / Inisial Pengunjung (Opsional)</span>
+              <input id="aspirasi-sender" class="input" type="text" placeholder="Contoh: Mahasiswa Surabaya">
+            </label>
+
+            <div id="aspirasi-error" class="field-error" role="alert"></div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Kirim Langsung ke Portal Owner</span>
+            </button>
+          </form>
+
+          <div class="aspirasi-info-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <h3 style="font-size:19px;">Log Aspirasi Terkini</h3>
+              <a href="login.html?role=owner" class="btn btn-sm btn-gold">Pantau sebagai Owner</a>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);">
+              Transparansi perbaikan layanan masyarakat: laporan terbaru otomatis tercatat untuk dievaluasi pemilik dan kepala shift.
+            </p>
+            <div id="aspirasi-recent-list" class="aspirasi-recent-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="img/Warkop Ya’Reh Duck Coffee Logo-Photoroom.png" alt="Logo Warkop Ya'reh" style="height:48px;margin-bottom:12px;">
+          <p style="font-size:13px;color:rgba(247,239,229,0.75);max-width:300px;">
+            Kedai kopi &amp; ruang singgah 24 jam warga Surabaya. Harga merakyat Rp 1–25.000 bersama kolaborasi kuliner Bebek Kak Toan &amp; D'Seafood.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Cabang Surabaya</h3>
+          <ul class="footer-links">
+            <li><a href="#outlet">Wonokromo: Jl. Raya Jetis Kulon I No.38</a></li>
+            <li><a href="#outlet">Prapen: Jl. Raya Prapen No.39</a></li>
+            <li><a href="tel:082137354606">Kontak Prapen: 0821-3735-4606</a></li>
+            <li><a href="#outlet">Operasional: Buka 24 Jam Setiap Hari</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Portal Multi-Peran</h3>
+          <ul class="footer-links">
+            <li><a href="login.html?role=user">Login User (Pelanggan)</a></li>
+            <li><a href="login.html?role=client">Login Client (Mitra Tenant)</a></li>
+            <li><a href="login.html?role=admin">Login Admin (Kasir &amp; Staff 24H)</a></li>
+            <li><a href="login.html?role=owner">Login Owner (Pemilik Usaha)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sosial &amp; Kredit Proyek</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/warkopyareh2prapen/" target="_blank" rel="noopener noreferrer">Instagram: @warkopyareh2prapen</a></li>
+            <li><a href="#aspirasi">Kanal Aspirasi Warga</a></li>
+            <li><span style="color:rgba(247,239,229,0.62);font-size:12px;">Proyek Layanan Masyarakat — Bu Rahmi</span></li>
+            <li><span style="color:rgba(247,239,229,0.62);font-size:12px;">Tim: Rizqi, Rifqi, Alfredo</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Warkop Ya'reh Surabaya Digital Ecosystem.</span>
+        <span>Terinspirasi dari kebutuhan nyata pelanggan &amp; UMKM Surabaya.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Customizer Modal -->
+  <div id="customizer-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="custom-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag-badge" style="margin-bottom:6px;">KUSTOMISASI PESANAN</span>
+          <h3 id="custom-title" style="font-size:21px;">Menu</h3>
+          <p id="custom-desc" style="font-size:13px;color:var(--text-muted);margin-top:4px;"></p>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="Tutup modal">×</button>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Sajian / Suhu</span>
+        <div class="pill-group">
+          <button class="filter-chip is-active" type="button" data-opt-temp="Es" aria-pressed="true">🧊 Dingin / Es</button>
+          <button class="filter-chip" type="button" data-opt-temp="Panas" aria-pressed="false">☕ Panas / Hangat</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Takaran Manis / Kuah</span>
+        <div class="pill-group">
+          <button class="filter-chip is-active" type="button" data-opt-sweet="Normal 100%" aria-pressed="true">Normal / Pas</button>
+          <button class="filter-chip" type="button" data-opt-sweet="Kurang Manis / Kuah Sedikit" aria-pressed="false">Kurang Manis / Sedikit Kuah</button>
+          <button class="filter-chip" type="button" data-opt-sweet="Tanpa Gula / Pedas" aria-pressed="false">Tanpa Gula / Ekstra Pedas</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Catatan Dapur / Barista (Opsional)</span>
+        <input id="custom-note" class="input" type="text" maxlength="100" placeholder="Misal: Es batu dipisah, kuah mie nyemek kental">
+      </label>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div class="qty-control">
+          <button id="custom-qty-minus" class="qty-btn" type="button">-</button>
+          <span id="custom-qty" style="font-family:var(--font-mono);font-weight:700;min-width:22px;text-align:center;">1</span>
+          <button id="custom-qty-plus" class="qty-btn" type="button">+</button>
+        </div>
+        <button id="custom-add-btn" class="btn btn-primary" type="button" style="flex:1;">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Tambah • <span id="custom-total-price">Rp 0</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Change Calculator Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Keranjang Pesanan">
+    <div class="cart-drawer-panel">
+      <div class="cart-drawer-head" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h3 style="font-size:18px;">Keranjang Pesanan</h3>
+          <small style="color:var(--text-muted);">Hitung otomatis untuk mencegah selisih kembalian</small>
+        </div>
+        <button id="cart-close" class="modal-close" type="button" aria-label="Tutup keranjang">×</button>
+      </div>
+
+      <div id="cart-items-list" class="cart-drawer-body"></div>
+
+      <div class="cart-drawer-foot">
+        <label class="field">
+          <span class="field-label">Nomor Meja / Mode Ambil</span>
+          <input id="cart-table-no" class="input" type="text" placeholder="Contoh: Lantai 1 Meja 04 / Takeaway">
+        </label>
+
+        <div class="pill-group">
+          <button class="filter-chip is-active" type="button" data-cart-pay="cash" aria-pressed="true">💵 Tunai (Hitung Kembalian)</button>
+          <button class="filter-chip" type="button" data-cart-pay="qris" aria-pressed="false">📱 QRIS</button>
+        </div>
+
+        <div id="cart-cash-box" class="field">
+          <div class="pill-group" style="margin-bottom:4px;">
+            <button class="filter-chip" type="button" data-cash-quick="exact">Uang Pas</button>
+            <button class="filter-chip" type="button" data-cash-quick="20000">20rb</button>
+            <button class="filter-chip" type="button" data-cash-quick="50000">50rb</button>
+            <button class="filter-chip" type="button" data-cash-quick="100000">100rb</button>
+          </div>
+          <input id="cart-cash-given" class="input" type="number" value="50000" min="0" step="1000">
+          <div id="cart-change-output" style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--brand-emerald);">
+            Kembalian: Rp 50.000
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;">
+          <strong>Total Belanja</strong>
+          <strong id="cart-subtotal" style="font-family:var(--font-mono);color:var(--brand-crimson);">Rp 0</strong>
+        </div>
+
+        <button id="cart-checkout-btn" class="btn btn-primary btn-block" type="button">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Buat Slip Pesanan &amp; Kirim WA</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Slip Modal -->
+  <div id="receipt-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="receipt-title" style="font-size:20px;">Slip Pesanan Siap Dikirim</h3>
+        <button class="modal-close" type="button" data-modal-close aria-label="Tutup slip">×</button>
+      </div>
+      <pre id="receipt-slip-text" style="padding:14px;border-radius:12px;background:var(--bg-canvas-alt);font-family:var(--font-mono);font-size:12px;white-space:pre-wrap;overflow-x:auto;"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a id="receipt-wa-link" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;">Kirim via WhatsApp Cabang</a>
+        <button class="btn btn-secondary" type="button" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking / Seat Reservation Modal -->
+  <div id="booking-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <form id="booking-form" class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag-badge" style="margin-bottom:6px;">RESERVASI MEJA / NUGAS</span>
+          <h3 id="booking-title" style="font-size:20px;">Pesan Zona Duduk Warkop Ya'reh</h3>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="Tutup modal reservasi">×</button>
+      </div>
+      <label class="field">
+        <span class="field-label">Nama Pemesan</span>
+        <input id="booking-name" class="input" type="text" required placeholder="Contoh: Rifqi & Kelompok">
+      </label>
+      <label class="field">
+        <span class="field-label">Pilih Cabang</span>
+        <select id="booking-branch" class="select">
+          <option value="wonokromo">Cabang Wonokromo (Jetis Kulon)</option>
+          <option value="prapen">Cabang Prapen (Raya Prapen)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Zona Tempat Duduk</span>
+        <select id="booking-zone" class="select">
+          <option value="Lantai 1 Sofa (Dekat Colokan)">Lantai 1 Sofa (Dekat Colokan)</option>
+          <option value="Lantai 2 Area Atas">Lantai 2 Area Atas</option>
+          <option value="Area Kolaborasi Tenant Bebek & Seafood">Area Kolaborasi Tenant</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Perkiraan Jam Datang</span>
+        <select id="booking-time" class="select">
+          <option value="09:00 WIB">09:00 WIB</option>
+          <option value="14:00 WIB">14:00 WIB</option>
+          <option value="17:00 WIB">17:00 WIB</option>
+          <option value="20:00 WIB">20:00 WIB (Nugas Malam)</option>
+          <option value="23:00 WIB">23:00 WIB (Begadang 24H)</option>
+        </select>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span class="btn-label">Konfirmasi Permintaan Meja</span>
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>
